@@ -15,4 +15,14 @@ const createMovie = async (data) => {
   }
 }
 
-module.exports = {createMovie};
+const deleteMovie = async (id) => {
+  try {
+    const delMovie = await movieModel.findByIdAndDelete(id);
+    return delMovie;
+  } catch (error) {
+    return {error:error,code:400}
+    
+  }
+}
+
+module.exports = {createMovie,deleteMovie};

@@ -23,4 +23,26 @@ const addMovieController= async(req,res)=>{
   
 };
 
-module.exports=addMovieController;
+const deleteMovieController= async(req,res)=>{
+  try {
+    const response = await movieServices.deleteMovie(req.params.id);
+    if(response.error){
+      return res.status(response.code).json({
+        success:false,
+        error:response.error,
+        message:"Could not delete the iteam with given id"
+      })
+    }
+   return res.status(200).json({
+    success:true,
+    message:"Item deleted successfully from DB",
+    data:response
+  })
+  } catch (error) {
+    console.log('Could not delete movie from database ,something went wrong');
+    console.log(error);
+  }
+  
+};
+
+module.exports={addMovieController,deleteMovieController};
