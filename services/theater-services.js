@@ -15,9 +15,19 @@ const addTheater = async(data)=>{
   }
 }
 
-const showAllTheater = async()=>{
+const showAllTheater = async(data)=>{
+  let limit =data.limit
+  let skip = (data.page)*limit-limit
+  let filter={}
   try {
-    const Theater = await theaterModel.find();
+    if(data&&data.city){
+      filter.city=data.city;
+    }
+    if(data&&data.pincode){
+      filter.pincode=data.pincode;
+      
+    }
+    const Theater = await theaterModel.find(filter).limit(limit).skip(skip);
     return Theater;
   } catch (error) {
     console.log(error);

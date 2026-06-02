@@ -25,7 +25,7 @@ const addTheaterController = async(req,res)=>{
 
 const showAllTheaterController = async(req,res)=>{
   try {
-    const response = await theaterServices.showAllTheater();
+    const response = await theaterServices.showAllTheater(req.query);
     
     return res.status(200).json({
       success:true,

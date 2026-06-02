@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const theaterModel = mongoose.Schema({
+const theaterModel =new mongoose.Schema({
   name:{
     type:String,
     required:true,
