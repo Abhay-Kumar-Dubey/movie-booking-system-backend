@@ -35,7 +35,7 @@ userModel.pre('save', async function(){
   if(!this.isModified('password')){
   }else{
      const hash =await bcrypt.hash(this.password,10);
-  this.password=hash;
+     this.password=hash;
   }
  
 })

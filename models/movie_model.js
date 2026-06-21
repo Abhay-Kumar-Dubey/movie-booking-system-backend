@@ -9,31 +9,43 @@ const movieSchema = mongoose.Schema({
     type:String,
     required:true,
   },
-  casts:{
+  duration:{
+    type:String,
+    required:true,
+  },
+  genre:{
     type:[String],
     required:true,
   },
-  trailerUrl:{
-    type:String,
+  languages:{
+    type:[String],
     required:true,
   },
-  language:{
+  format:{
     type:String,
     required:true,
-    default:"English"
+    default:["2D"]
   },
   releaseDate:{
     type:String,
     required:true,
   },
-  director:{
+  votes:{
+    type:Number,
+    required:true,
+  },
+  rating:{
+    type:String,
+    required:true,
+    
+  },
+  posterUrl:{
     type:String,
     required:true,
   },
-  releaseStatus:{
+  certifications:{
     type:String,
-    required:true,
-    default:"RELEASED"
+    required:true
   }
 
 },{timestamps:true});

@@ -31,4 +31,4 @@ const loginUser=async(data)=>{
     
   }
 }
-module.exports={userRegister,loginUser}
+module.exports={userRegister,loginUser,loginUser}

@@ -14,6 +14,16 @@ const createMovie = async (data) => {
     
   }
 }
+const fetchMovie = async()=>{
+  try {
+    const movies= await movieModel.find();
+    return movies;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+
+}
 
 const deleteMovie = async (id) => {
   try {
@@ -25,4 +35,4 @@ const deleteMovie = async (id) => {
   }
 }
 
-module.exports = {createMovie,deleteMovie};
+module.exports = {createMovie,deleteMovie,fetchMovie};

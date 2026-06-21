@@ -45,4 +45,28 @@ const deleteMovieController= async(req,res)=>{
   
 };
 
-module.exports={addMovieController,deleteMovieController};
+const listMovieController= async(req,res)=>{
+  try {
+    const movie = await movieServices.fetchMovie();
+    console.log(await movieServices.fetchMovie());
+    if(!movie || movie.length===0){
+      return res.status(400).json({
+        success:false,
+        message:"No movie fetched . Something went wrong"
+      })
+    }
+    return res.status(200).json({
+      success:true,
+      data:movie,
+      message:"Movie fetched successfully"
+    })
+  } catch (error) {
+    return res.status(500).json({
+      success:false,
+      error:error.message,
+      message:"Something went wrong"
+    })
+  }
+}
+
+module.exports={addMovieController,deleteMovieController,listMovieController};
